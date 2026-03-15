@@ -78,3 +78,26 @@ After finishing, provide:
 2. created folders/files
 3. what was done for each task
 4. how I should verify Phase 1 manually
+
+#
+Please implement Phase 2 from tasks.md only.
+
+Scope:
+- T005 Define authentication/session strategy and protected route policy
+- T006 Define SQLite schema blueprint for User, TodoItem, and ExpenseRecord
+- T007 Define request validation and ownership enforcement rules
+- T008 Define API client abstraction and auth token propagation rules
+
+Constraints:
+1. Do not implement full login pages yet
+2. Do not implement todo or expense CRUD yet
+3. Only implement the architectural foundations required for later phases
+4. Keep compatibility with the existing Phase 1 skeleton
+5. Do not proceed to Phase 3 automatically
+6. Keep the frontend structure simple and clean
+
+After finishing, provide:
+1. modified files
+2. created files
+3. explanation of architectural decisions
+4. how to verify Phase 2 manually
