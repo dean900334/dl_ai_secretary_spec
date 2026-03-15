@@ -101,3 +101,98 @@ After finishing, provide:
 2. created files
 3. explanation of architectural decisions
 4. how to verify Phase 2 manually
+
+
+
+# 
+Please implement Phase 3 (User Story 1) from tasks.md only.
+
+Scope:
+- user registration endpoint
+- login endpoint
+- logout endpoint
+- session/token handling
+- frontend login page
+
+Constraints:
+1. Do not implement todo or expense features yet
+2. Reuse Phase 1 and Phase 2 foundations
+3. Keep UI simple and clean
+4. Do not proceed to Phase 4 automatically
+
+After finishing provide:
+- modified files
+- created files
+- how to manually test login/register
+
+
+#
+Analyze the backend Python code and generate a requirements_back.txt file for the project.
+
+Requirements:
+- detect all imported external libraries
+- include correct package names
+- place the file at project root as requirements_back.txt
+- do not modify existing application code
+
+# 修改vite 網頁是用預設的，而不是此專案要的
+Please first read tasks.md and use it as the source of truth.
+
+Current situation:
+- Phase 3 backend authentication is already implemented and tested successfully
+- The current frontend is a Vite React project
+- The frontend still shows the default Vite page
+- The Phase 3 frontend authentication UI is missing or not connected
+
+Your task:
+1. Read tasks.md and identify exactly what Phase 3 requires for the frontend
+2. Inspect the current frontend structure
+3. Determine what is missing or disconnected
+4. Implement only the minimum frontend work needed to complete the Phase 3 frontend authentication flow
+5. Make sure the frontend no longer shows the default Vite page
+6. Connect the frontend to the existing backend authentication API
+7. Do not modify backend logic
+8. Do not proceed to Phase 4
+
+Requirements:
+- Keep the UI simple and clean
+- Reuse the existing Vite React project
+- Only create or modify the necessary frontend files
+- Use tasks.md to stay within Phase 3 scope
+
+After finishing, provide:
+1. which Phase 3 frontend requirements from tasks.md were implemented
+2. created files
+3. modified files
+4. how I should test the frontend manually
+
+# 
+Please first read tasks.md and use it as the source of truth.
+
+Current situation:
+- Phase 3 backend authentication is already implemented and tested successfully
+- The current frontend is a Vite React project
+- The frontend still shows the default Vite page
+- The Phase 3 frontend authentication UI is missing or not connected
+
+Your task:
+1. Read tasks.md and identify exactly what Phase 3 requires for the frontend
+2. Inspect the current frontend structure
+3. Determine what is missing or disconnected
+4. Implement only the minimum frontend work needed to complete the Phase 3 frontend authentication flow
+5. Make sure the frontend no longer shows the default Vite page
+6. Connect the frontend to the existing backend authentication API
+7. Do not modify backend logic
+8. Do not proceed to Phase 4
+
+Requirements:
+- Keep the UI simple and clean
+- Reuse the existing Vite React project
+- Only create or modify the necessary frontend files
+- Use tasks.md to stay within Phase 3 scope
+
+After finishing, provide:
+1. which Phase 3 frontend requirements from tasks.md were implemented
+2. created files
+3. modified files
+4. how I should test the frontend manually
