@@ -14,6 +14,8 @@ function App() {
   const [token, setToken] = useState(() => localStorage.getItem(TOKEN_KEY) || '')
   const [form, setForm] = useState({ username: '', email: '', password: '' })
   const [todoForm, setTodoForm] = useState({ title: '', description: '', dueDate: '' })
+  const [editingTodoId, setEditingTodoId] = useState(null)
+  const [editForm, setEditForm] = useState({ title: '', description: '', dueDate: '' })
   const [todos, setTodos] = useState([])
   const [loadingTodos, setLoadingTodos] = useState(false)
   const [message, setMessage] = useState('')
@@ -144,6 +146,27 @@ function App() {
     setTodoForm((prev) => ({ ...prev, [name]: value }))
   }
 
+  const onEditChange = (event) => {
+    const { name, value } = event.target
+    setEditForm((prev) => ({ ...prev, [name]: value }))
+  }
+
+  const startEditTodo = (todo) => {
+    setEditingTodoId(todo.id)
+    setEditForm({
+      title: todo.title || '',
+      description: todo.description || '',
+      dueDate: todo.dueDate || '',
+    })
+    setError('')
+    setMessage('')
+  }
+
+  const cancelEditTodo = () => {
+    setEditingTodoId(null)
+    setEditForm({ title: '', description: '', dueDate: '' })
+  }
+
   const handleCreateTodo = async (event) => {
     event.preventDefault()
     setError('')
@@ -198,6 +221,36 @@ function App() {
         return
       }
       setMessage('Todo updated.')
+      await loadTodos()
+    } catch {
+      setError('Cannot connect to backend API.')
+    }
+  }
+
+  const handleSaveTodoEdit = async (todo) => {
+    setError('')
+    setMessage('')
+    try {
+      const res = await fetch(`${API_BASE}/api/todos/${todo.id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          title: editForm.title.trim(),
+          description: editForm.description.trim() || null,
+          dueDate: editForm.dueDate.trim() || null,
+          isCompleted: todo.isCompleted,
+        }),
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        setError(parseApiError(data))
+        return
+      }
+      setMessage('Todo updated.')
+      cancelEditTodo()
       await loadTodos()
     } catch {
       setError('Cannot connect to backend API.')
@@ -279,14 +332,62 @@ function App() {
                 <ul>
                   {todos.map((todo) => (
                     <li key={todo.id} className="todo-item">
-                      <div>
-                        <p className={todo.isCompleted ? 'todo-done' : ''}>{todo.title}</p>
-                        {todo.description ? <small>{todo.description}</small> : null}
+                      <div className="todo-content">
+                        {editingTodoId === todo.id ? (
+                          <form
+                            className="todo-edit-form"
+                            onSubmit={(event) => {
+                              event.preventDefault()
+                              handleSaveTodoEdit(todo)
+                            }}
+                          >
+                            <label>
+                              Title
+                              <input
+                                name="title"
+                                value={editForm.title}
+                                onChange={onEditChange}
+                                required
+                                maxLength={200}
+                              />
+                            </label>
+                            <label>
+                              Description
+                              <input
+                                name="description"
+                                value={editForm.description}
+                                onChange={onEditChange}
+                                maxLength={2000}
+                              />
+                            </label>
+                            <label>
+                              Due date (optional)
+                              <input name="dueDate" value={editForm.dueDate} onChange={onEditChange} />
+                            </label>
+                            <div className="todo-actions todo-edit-actions">
+                              <button type="submit">Save</button>
+                              <button type="button" onClick={cancelEditTodo}>
+                                Cancel
+                              </button>
+                            </div>
+                          </form>
+                        ) : (
+                          <>
+                            <p className={todo.isCompleted ? 'todo-done' : ''}>{todo.title}</p>
+                            {todo.description ? <small>{todo.description}</small> : null}
+                            {todo.dueDate ? <small>Due: {todo.dueDate}</small> : null}
+                          </>
+                        )}
                       </div>
                       <div className="todo-actions">
                         <button type="button" onClick={() => handleToggleTodo(todo)}>
                           {todo.isCompleted ? 'Mark active' : 'Mark done'}
                         </button>
+                        {editingTodoId === todo.id ? null : (
+                          <button type="button" onClick={() => startEditTodo(todo)}>
+                            Edit
+                          </button>
+                        )}
                         <button type="button" onClick={() => handleDeleteTodo(todo.id)}>
                           Delete
                         </button>

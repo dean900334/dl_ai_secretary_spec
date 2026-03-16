@@ -104,6 +104,13 @@
   padding: 10px;
 }
 
+.todo-content {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
 .todo-item p {
   margin: 0;
 }
@@ -120,6 +127,15 @@
 .todo-actions {
   display: grid;
   gap: 6px;
+}
+
+.todo-edit-form {
+  display: grid;
+  gap: 8px;
+}
+
+.todo-edit-actions {
+  grid-template-columns: 1fr 1fr;
 }
 
 .success {
