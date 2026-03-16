@@ -229,3 +229,81 @@ After finishing provide:
 1. created files
 2. modified files
 3. manual testing steps for todo CRUD
+
+# 因為phase 4 沒有edit 功能，希望roo 可以幫忙完成此功能
+Please read design.md, plan.md, and tasks.md before modifying anything.
+
+Current Phase 4 status:
+- create todo works
+- list todo works
+- delete todo works
+- mark done / mark active works
+- todo data persists after refresh and re-login
+
+Current problem:
+- existing todos cannot edit their content
+- there is no usable UI flow to update title, description, or due date
+
+Your task:
+Add full todo content editing to the existing Phase 4 implementation.
+
+Requirements:
+1. Support editing existing todo fields:
+   - title
+   - description
+   - due date
+   - completed status should continue to work
+2. Reuse the existing Todo CRUD structure
+3. Keep todos scoped to the authenticated user
+4. Keep the UI simple and clean
+5. Do not break the already working create/delete/toggle functionality
+6. Do not modify Phase 1–3 functionality
+7. Do not proceed to Phase 5
+
+Implementation expectations:
+- if backend update API is incomplete, extend it minimally
+- if backend update API already exists, keep it and only complete the missing frontend edit flow
+- add the minimum necessary UI, such as:
+  - Edit button
+  - editable form or inline edit mode
+  - Save / Cancel actions
+
+After finishing, provide:
+1. root cause of why todo content editing was missing
+2. created files
+3. modified files
+4. exact manual testing steps for editing a todo
+
+# phase 5 
+We are starting Phase 5 from tasks.md.
+
+Please read the following documents before implementation:
+- specs/001-ai-secretary/spec.md
+- specs/001-ai-secretary/plan.md
+- specs/001-ai-secretary/tasks.md
+
+Focus ONLY on Phase 5 tasks related to User Story 3 (Expense Tracking and Category Insight).
+
+Your goal is to implement the following tasks:
+
+T025 Implement expense CRUD endpoints in backend/src/api/
+T026 Implement expense business logic and validation in backend/src/services/
+T027 Implement ExpenseRecord model persistence in backend/src/models/
+T028 Implement expense CRUD UI in frontend/src/pages/ and frontend/src/components/
+T029 Implement frontend category aggregation utility for expense categories
+T030 Integrate a pie chart into the expenses page that visualizes category distribution
+
+Requirements:
+- Expense categories must include: Food, Transportation, Entertainment, Study, Other
+- Expense CRUD must remain fully functional
+- The pie chart must derive its data from existing expense API responses
+- Do not break existing TODO functionality
+- Keep UI simple and consistent with the current design system
+
+Deliverables:
+- Backend expense CRUD API
+- Frontend expense management page
+- Category aggregation logic
+- Pie chart visualization on the expenses page
+
+Follow the project structure defined in plan.md.
