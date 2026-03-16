@@ -1,4 +1,4 @@
-# prompt 1 -
+# prompt 1 - 讓roo 讀取 design.md 並且讓他可以依照SDD方式進行專案開發
 Please read the design.md file located in the project root.
 
 I want you to follow the speckit workflow to transform this design document into a structured development plan.
@@ -23,7 +23,7 @@ Only produce:
 - implementation plan
 - task list
 
-# prompt -
+# prompt 2- 產生相關檔案出來，產生更精細的架構，以便後續的開發
 Follow the Spec-Driven Development workflow using the existing Spec Kit project.
 
 Input:
@@ -43,7 +43,7 @@ Requirements:
 - Do not implement code yet
 - Only produce architecture and planning documents
 
-#
+# prompt 3 - 先對其任務，讓roo 可以依照架構準備開始生成相關任務的code
 Please read the generated spec-driven documents, especially tasks.md, and use them as the source of truth.
 
 Do not skip ahead.
@@ -56,7 +56,7 @@ First, summarize:
 Do not write code yet.
 Only provide an implementation checklist for the next step.
 
-#
+# 開始進行第一階段的coding part
 Please implement Phase 1 from tasks.md only.
 
 Scope:
@@ -79,7 +79,7 @@ After finishing, provide:
 3. what was done for each task
 4. how I should verify Phase 1 manually
 
-#
+# 開始第二階段
 Please implement Phase 2 from tasks.md only.
 
 Scope:
@@ -104,7 +104,7 @@ After finishing, provide:
 
 
 
-# 
+# 開始第三階段
 Please implement Phase 3 (User Story 1) from tasks.md only.
 
 Scope:
@@ -126,7 +126,7 @@ After finishing provide:
 - how to manually test login/register
 
 
-#
+# 因為要開始進行測試，所以需要先安裝相關環境
 Analyze the backend Python code and generate a requirements_back.txt file for the project.
 
 Requirements:
@@ -135,38 +135,7 @@ Requirements:
 - place the file at project root as requirements_back.txt
 - do not modify existing application code
 
-# 修改vite 網頁是用預設的，而不是此專案要的
-Please first read tasks.md and use it as the source of truth.
-
-Current situation:
-- Phase 3 backend authentication is already implemented and tested successfully
-- The current frontend is a Vite React project
-- The frontend still shows the default Vite page
-- The Phase 3 frontend authentication UI is missing or not connected
-
-Your task:
-1. Read tasks.md and identify exactly what Phase 3 requires for the frontend
-2. Inspect the current frontend structure
-3. Determine what is missing or disconnected
-4. Implement only the minimum frontend work needed to complete the Phase 3 frontend authentication flow
-5. Make sure the frontend no longer shows the default Vite page
-6. Connect the frontend to the existing backend authentication API
-7. Do not modify backend logic
-8. Do not proceed to Phase 4
-
-Requirements:
-- Keep the UI simple and clean
-- Reuse the existing Vite React project
-- Only create or modify the necessary frontend files
-- Use tasks.md to stay within Phase 3 scope
-
-After finishing, provide:
-1. which Phase 3 frontend requirements from tasks.md were implemented
-2. created files
-3. modified files
-4. how I should test the frontend manually
-
-# 
+# 階段三中，因為發現前端網站的vite 網頁是用預設的，而不是此專案要的乾淨簡潔的設計，因此希望roo 可以重新檢視，嘗試找出問題，並且修改他
 Please first read tasks.md and use it as the source of truth.
 
 Current situation:
@@ -198,7 +167,8 @@ After finishing, provide:
 4. how I should test the frontend manually
 
 
-# 
+
+# 開始階段4 任務
 Please read the project documents before implementation:
 
 - design.md
@@ -308,7 +278,7 @@ Deliverables:
 
 Follow the project structure defined in plan.md.
 
-# 
+#  phase 6
 We are starting Phase 6 from tasks.md.
 
 Please read:
