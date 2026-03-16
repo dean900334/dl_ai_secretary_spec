@@ -13,6 +13,9 @@ function App() {
   const [mode, setMode] = useState('login')
   const [token, setToken] = useState(() => localStorage.getItem(TOKEN_KEY) || '')
   const [form, setForm] = useState({ username: '', email: '', password: '' })
+  const [todoForm, setTodoForm] = useState({ title: '', description: '', dueDate: '' })
+  const [todos, setTodos] = useState([])
+  const [loadingTodos, setLoadingTodos] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [checkingSession, setCheckingSession] = useState(false)
@@ -108,9 +111,126 @@ function App() {
     } finally {
       localStorage.removeItem(TOKEN_KEY)
       setToken('')
+      setTodos([])
       setMessage('Logged out.')
     }
   }
+
+  const loadTodos = async () => {
+    if (!token) return
+    setLoadingTodos(true)
+    setError('')
+    try {
+      const res = await fetch(`${API_BASE}/api/todos`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        setError(parseApiError(data))
+        return
+      }
+      setTodos(data?.items || [])
+    } catch {
+      setError('Cannot connect to backend API.')
+    } finally {
+      setLoadingTodos(false)
+    }
+  }
+
+  const onTodoChange = (event) => {
+    const { name, value } = event.target
+    setTodoForm((prev) => ({ ...prev, [name]: value }))
+  }
+
+  const handleCreateTodo = async (event) => {
+    event.preventDefault()
+    setError('')
+    setMessage('')
+
+    try {
+      const res = await fetch(`${API_BASE}/api/todos`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          title: todoForm.title.trim(),
+          description: todoForm.description.trim() || null,
+          dueDate: todoForm.dueDate.trim() || null,
+        }),
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        setError(parseApiError(data))
+        return
+      }
+      setTodoForm({ title: '', description: '', dueDate: '' })
+      setMessage('Todo created.')
+      await loadTodos()
+    } catch {
+      setError('Cannot connect to backend API.')
+    }
+  }
+
+  const handleToggleTodo = async (todo) => {
+    setError('')
+    setMessage('')
+    try {
+      const res = await fetch(`${API_BASE}/api/todos/${todo.id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          title: todo.title,
+          description: todo.description,
+          dueDate: todo.dueDate,
+          isCompleted: !todo.isCompleted,
+        }),
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        setError(parseApiError(data))
+        return
+      }
+      setMessage('Todo updated.')
+      await loadTodos()
+    } catch {
+      setError('Cannot connect to backend API.')
+    }
+  }
+
+  const handleDeleteTodo = async (todoId) => {
+    setError('')
+    setMessage('')
+    try {
+      const res = await fetch(`${API_BASE}/api/todos/${todoId}`, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        setError(parseApiError(data))
+        return
+      }
+      setMessage('Todo deleted.')
+      await loadTodos()
+    } catch {
+      setError('Cannot connect to backend API.')
+    }
+  }
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      loadTodos()
+    }
+  }, [isAuthenticated])
 
   return (
     <main className="auth-shell">
@@ -124,6 +244,58 @@ function App() {
           <div className="panel">
             <p className="success">Authenticated</p>
             <p>Protected session check: {checkingSession ? 'checking...' : 'ok'}</p>
+            <form className="panel todo-create" onSubmit={handleCreateTodo}>
+              <label>
+                Title
+                <input
+                  name="title"
+                  value={todoForm.title}
+                  onChange={onTodoChange}
+                  required
+                  maxLength={200}
+                />
+              </label>
+              <label>
+                Description
+                <input name="description" value={todoForm.description} onChange={onTodoChange} maxLength={2000} />
+              </label>
+              <label>
+                Due date (optional)
+                <input name="dueDate" value={todoForm.dueDate} onChange={onTodoChange} />
+              </label>
+              <button type="submit">Create todo</button>
+            </form>
+
+            <div className="todo-list">
+              <div className="todo-list-header">
+                <strong>My Todos</strong>
+                <button type="button" onClick={loadTodos} disabled={loadingTodos}>
+                  {loadingTodos ? 'Loading...' : 'Refresh'}
+                </button>
+              </div>
+              {todos.length === 0 ? (
+                <p className="sub">No todos yet.</p>
+              ) : (
+                <ul>
+                  {todos.map((todo) => (
+                    <li key={todo.id} className="todo-item">
+                      <div>
+                        <p className={todo.isCompleted ? 'todo-done' : ''}>{todo.title}</p>
+                        {todo.description ? <small>{todo.description}</small> : null}
+                      </div>
+                      <div className="todo-actions">
+                        <button type="button" onClick={() => handleToggleTodo(todo)}>
+                          {todo.isCompleted ? 'Mark active' : 'Mark done'}
+                        </button>
+                        <button type="button" onClick={() => handleDeleteTodo(todo.id)}>
+                          Delete
+                        </button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
             <button type="button" onClick={handleLogout}>
               Logout
             </button>
