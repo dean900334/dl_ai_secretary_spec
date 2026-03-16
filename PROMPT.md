@@ -196,3 +196,36 @@ After finishing, provide:
 2. created files
 3. modified files
 4. how I should test the frontend manually
+
+
+# 
+Please read the project documents before implementation:
+
+- design.md
+- plan.md
+- tasks.md
+
+Phase 1–3 are already completed (project setup, backend auth, frontend auth).
+
+Now implement Phase 4 according to tasks.md.
+
+Goal:
+Implement Todo management for the AI Secretary.
+
+Required features:
+- create todo
+- list todos
+- update todo
+- delete todo
+
+Requirements:
+1. Todos must belong to the authenticated user
+2. Use the existing authentication token
+3. Follow the current backend structure (models/services/api)
+4. Keep the frontend UI simple
+5. Do not modify Phase 1–3 functionality
+
+After finishing provide:
+1. created files
+2. modified files
+3. manual testing steps for todo CRUD
