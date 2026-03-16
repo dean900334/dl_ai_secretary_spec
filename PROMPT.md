@@ -307,3 +307,5 @@ Deliverables:
 - Pie chart visualization on the expenses page
 
 Follow the project structure defined in plan.md.
+
+# 
