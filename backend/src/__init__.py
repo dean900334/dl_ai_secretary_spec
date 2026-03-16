@@ -6,7 +6,7 @@ import os
 
 from flask import Flask, jsonify, request
 
-from .api import auth_bp, todo_bp
+from .api import auth_bp, expense_bp, todo_bp
 
 
 def create_app() -> Flask:
@@ -38,6 +38,7 @@ def create_app() -> Flask:
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(todo_bp)
+    app.register_blueprint(expense_bp)
 
     @app.get('/api/health')
     def health_check():

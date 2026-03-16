@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import './App.css'
+import ExpensesPage from './pages/ExpensesPage'
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:5000'
 const TOKEN_KEY = 'ai_secretary_token'
@@ -397,6 +398,13 @@ function App() {
                 </ul>
               )}
             </div>
+            <ExpensesPage
+              token={token}
+              apiBase={API_BASE}
+              parseApiError={parseApiError}
+              setError={setError}
+              setMessage={setMessage}
+            />
             <button type="button" onClick={handleLogout}>
               Logout
             </button>
