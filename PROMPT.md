@@ -43,7 +43,7 @@ Requirements:
 - Do not implement code yet
 - Only produce architecture and planning documents
 
-# prompt 3 - 先對其任務，讓roo 可以依照架構準備開始生成相關任務的code
+# prompt 3 - 先對齊任務，讓roo 可以依照架構準備開始生成相關任務的code
 Please read the generated spec-driven documents, especially tasks.md, and use them as the source of truth.
 
 Do not skip ahead.
@@ -56,7 +56,7 @@ First, summarize:
 Do not write code yet.
 Only provide an implementation checklist for the next step.
 
-# 開始進行第一階段的coding part
+# 開始進行第一階段的coding part，並且透過限制條件，讓roo 不要一次做太多事情，且在最後整理做了哪些事情，以便後續進行測試功能
 Please implement Phase 1 from tasks.md only.
 
 Scope:
@@ -79,7 +79,7 @@ After finishing, provide:
 3. what was done for each task
 4. how I should verify Phase 1 manually
 
-# 開始第二階段
+# 開始第二階段，依舊透過限制條件，讓roo 不要一步就完成太多事情，並且提供修改過的檔案名稱，以便後續進行測試
 Please implement Phase 2 from tasks.md only.
 
 Scope:
@@ -126,7 +126,7 @@ After finishing provide:
 - how to manually test login/register
 
 
-# 因為要開始進行測試，所以需要先安裝相關環境
+# 因為要開始進行測試，所以需要先安裝相關環境，請roo 幫我掃描當時所使用到的package，並產生一個requirements的檔案
 Analyze the backend Python code and generate a requirements_back.txt file for the project.
 
 Requirements:
@@ -168,7 +168,7 @@ After finishing, provide:
 
 
 
-# 開始階段4 任務
+# 開始階段4 任務，建立 todo 功能
 Please read the project documents before implementation:
 
 - design.md
@@ -200,7 +200,7 @@ After finishing provide:
 2. modified files
 3. manual testing steps for todo CRUD
 
-# 因為phase 4 沒有edit 功能，希望roo 可以幫忙完成此功能
+# 因為phase 4 中 roo 沒有增加 edit 功能，希望 roo 可以幫忙完成此功能，完善todo 功能
 Please read design.md, plan.md, and tasks.md before modifying anything.
 
 Current Phase 4 status:
@@ -244,7 +244,7 @@ After finishing, provide:
 3. modified files
 4. exact manual testing steps for editing a todo
 
-# phase 5 
+# phase 5  新增支出追蹤與統計圖表功能，希望可以像 todo 一樣有新增、刪除、修改支出的功能，並且會有一個統計圖表，讓使用者能夠了解各項支出的比例
 We are starting Phase 5 from tasks.md.
 
 Please read the following documents before implementation:
@@ -278,7 +278,7 @@ Deliverables:
 
 Follow the project structure defined in plan.md.
 
-#  phase 6
+#  phase 6 此階段屬於利用roo 進行自我驗證的步驟，查看到目前為止的專案，有哪裡跟一開始設計的差別，並進行修補
 We are starting Phase 6 from tasks.md.
 
 Please read:
