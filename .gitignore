@@ -1,16 +1,17 @@
 # Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
 
-# Python virtual env
+# SQLite
+*.db
+*.sqlite
+*.sqlite3
+
+# env
 venv/
 .env
 
 # node
 node_modules/
-
-# build
 dist/
 build/
