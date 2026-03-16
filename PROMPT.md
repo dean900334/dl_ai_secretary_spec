@@ -309,3 +309,42 @@ Deliverables:
 Follow the project structure defined in plan.md.
 
 # 
+We are starting Phase 6 from tasks.md.
+
+Please read:
+- specs/001-ai-secretary/spec.md
+- specs/001-ai-secretary/plan.md
+- specs/001-ai-secretary/tasks.md
+
+Focus only on Phase 6 tasks.
+
+Objectives:
+
+T031 Update README documentation with:
+- project overview
+- setup instructions
+- how to run backend and frontend
+- feature descriptions (Auth, TODO, Expense tracking, Expense pie chart)
+
+T032 Validate edge cases defined in spec.md:
+- duplicate registration
+- invalid login
+- unauthorized access to TODO or expense APIs
+- empty TODO list
+- empty expense list
+- invalid expense category handling
+
+T033 Perform regression verification:
+- ensure expense CRUD still works with pie chart enabled
+- ensure TODO functionality is not affected
+
+T034 Perform an end-to-end walkthrough test:
+1. Register a user
+2. Login
+3. Create TODO items
+4. Create expense records
+5. Verify pie chart visualization
+6. Logout and confirm protected APIs are blocked
+
+Do not introduce new features.
+Focus only on documentation, validation, and system verification.
